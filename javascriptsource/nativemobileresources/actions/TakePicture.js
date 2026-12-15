@@ -6,9 +6,10 @@
 // - the code between BEGIN EXTRA CODE and END EXTRA CODE
 // Other code you write will be lost the next time you deploy the project.
 import { Big } from "big.js";
-import { NativeModules, Alert, Platform, Linking } from 'react-native';
+import { NativeFileSystem } from 'mendix-native';
+import { Platform, Alert, Linking } from 'react-native';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
-import { getLocales } from 'react-native-localize';
+import RNPermissions from 'react-native-permissions';
 
 // BEGIN EXTRA CODE
 // END EXTRA CODE
@@ -32,9 +33,6 @@ export async function TakePicture(picture, pictureSource, pictureQuality, maximu
     if (pictureQuality === "custom" && !maximumHeight && !maximumWidth) {
         return Promise.reject(new Error("Picture quality is set to 'Custom', but no maximum width or height was provided"));
     }
-    // V3 dropped the feature of providing an action sheet so users can decide on which action to take, camera or library.
-    const nativeVersionMajor = NativeModules.ImagePickerManager.showImagePicker ? 2 : 4;
-    const RNPermissions = nativeVersionMajor === 4 ? (await import('react-native-permissions')).default : null;
     try {
         const uri = await takePicture();
         if (!uri) {
@@ -50,44 +48,47 @@ export async function TakePicture(picture, pictureSource, pictureQuality, maximu
     }
     function takePicture() {
         return new Promise((resolve, reject) => {
-            const options = nativeVersionMajor === 2 ? getOptionsV2() : getOptions();
+            const options = getOptions();
             getPictureMethod()
                 .then(method => method(options, (response) => {
                 var _a;
                 if (response.didCancel) {
                     return resolve(undefined);
                 }
-                if (nativeVersionMajor === 2) {
-                    const responseV2 = response;
-                    if (responseV2.error) {
-                        const unhandledError = handleImagePickerV2Error(responseV2.error);
-                        if (!unhandledError) {
-                            return resolve(undefined);
-                        }
-                        return reject(new Error(responseV2.error));
-                    }
-                    return resolve(responseV2.uri);
-                }
-                response = response;
                 if (response.errorCode) {
                     handleImagePickerV4Error(response.errorCode, response.errorMessage);
                     return resolve(undefined);
                 }
-                return resolve((_a = response === null || response === void 0 ? void 0 : response.assets) === null || _a === void 0 ? void 0 : _a[0].uri);
+                return resolve((_a = response === null || response === undefined ? undefined : response.assets) === null || _a === undefined ? undefined : _a[0].uri);
             }))
                 .catch(error => reject(error));
         });
     }
+    async function safeRemove(filePath) {
+        try {
+            await NativeFileSystem.remove(filePath);
+        }
+        catch (error) {
+            console.warn(`Failed to remove file at ${filePath}. Error: ${error}`);
+            // ignore error
+        }
+    }
     function storeFile(imageObject, uri) {
         return new Promise((resolve, reject) => {
-            fetch(uri)
-                .then(response => response.blob())
-                .then(blob => {
+            NativeFileSystem.read(uri.replace("file://", ""))
+                .then((nativeBlob) => {
+                const blob = new Blob();
+                Object.assign(blob, { data: nativeBlob });
                 // eslint-disable-next-line no-useless-escape
                 const filename = /[^\/]*$/.exec(uri)[0];
                 const filePathWithoutFileScheme = uri.replace("file://", "");
+                // Set nativePayload so the patched FormData.prototype.append in NativeFileBackend
+                // replaces the blob value with { uri, name, type } for online uploads. The patch
+                // reads the third append() argument (fileName) and writes it onto nativePayload.name,
+                // which FormData.getParts() uses as the Content-Disposition filename.
+                blob.nativePayload = { uri: `file://${uri}`, name: filename, type: "*/*" };
                 mx.data.saveDocument(imageObject.getGuid(), filename, {}, blob, async () => {
-                    await NativeModules.NativeFsModule.remove(filePathWithoutFileScheme);
+                    await safeRemove(filePathWithoutFileScheme);
                     imageObject.set("Name", filename);
                     mx.data.commit({
                         mxobj: imageObject,
@@ -95,7 +96,7 @@ export async function TakePicture(picture, pictureSource, pictureQuality, maximu
                         error: (error) => reject(error)
                     });
                 }, async (error) => {
-                    await NativeModules.NativeFsModule.remove(filePathWithoutFileScheme);
+                    await safeRemove(filePathWithoutFileScheme);
                     reject(error);
                 });
             })
@@ -104,7 +105,7 @@ export async function TakePicture(picture, pictureSource, pictureQuality, maximu
     }
     async function getPictureMethod() {
         async function handleCameraRequest() {
-            if (Platform.OS === "android" && nativeVersionMajor === 4) {
+            if (Platform.OS === "android") {
                 await checkAndMaybeRequestAndroidPermission();
             }
             return launchCamera;
@@ -143,36 +144,6 @@ export async function TakePicture(picture, pictureSource, pictureQuality, maximu
                 break;
         }
     }
-    function getOptionsV2() {
-        const { maxWidth, maxHeight } = getPictureQuality();
-        const [language] = getLocales().map(local => local.languageCode);
-        const isDutch = language === "nl";
-        return {
-            mediaType: "photo",
-            maxWidth,
-            maxHeight,
-            noData: true,
-            title: isDutch ? "Foto toevoegen" : "Select a photo",
-            cancelButtonTitle: isDutch ? "Annuleren" : "Cancel",
-            takePhotoButtonTitle: isDutch ? "Foto maken" : "Take photo",
-            chooseFromLibraryButtonTitle: isDutch ? "Kies uit bibliotheek" : "Choose from library",
-            permissionDenied: {
-                title: isDutch
-                    ? "Deze app heeft geen toegang tot uw camera of foto bibliotheek"
-                    : "This app does not have access to your camera or photo library",
-                text: isDutch
-                    ? "Ga naar Instellingen > Privacy om toegang tot uw camera en bestanden te verlenen."
-                    : "To enable access, tap Settings > Privacy and turn on Camera and Photos/Storage.",
-                reTryTitle: isDutch ? "Instellingen" : "Settings",
-                okTitle: isDutch ? "Annuleren" : "Cancel"
-            },
-            storageOptions: {
-                skipBackup: true,
-                cameraRoll: false,
-                privateDirectory: true
-            }
-        };
-    }
     function getOptions() {
         const { maxWidth, maxHeight } = getPictureQuality();
         return {
@@ -207,26 +178,6 @@ export async function TakePicture(picture, pictureSource, pictureQuality, maximu
                 };
         }
     }
-    function handleImagePickerV2Error(error) {
-        const ERRORS = {
-            AndroidPermissionDenied: "Permissions weren't granted",
-            iOSPhotoLibraryPermissionDenied: "Photo library permissions not granted",
-            iOSCameraPermissionDenied: "Camera permissions not granted"
-        };
-        switch (error) {
-            case ERRORS.iOSPhotoLibraryPermissionDenied:
-                showAlert("This app does not have access to your photo library", "To enable access, tap Settings and turn on Photos.");
-                return;
-            case ERRORS.iOSCameraPermissionDenied:
-                showAlert("This app does not have access to your camera", "To enable access, tap Settings and turn on Camera.");
-                return;
-            case ERRORS.AndroidPermissionDenied:
-                // Ignore this error because the image picker plugin already shows an alert in this case.
-                return;
-            default:
-                return error;
-        }
-    }
     function showAlert(title, message) {
         Alert.alert(title, message, [
             { text: "Cancel", style: "cancel" },
@@ -236,7 +187,6 @@ export async function TakePicture(picture, pictureSource, pictureQuality, maximu
         ], { cancelable: false });
     }
     function handleImagePickerV4Error(errorCode, errorMessage) {
-        var _a;
         switch (errorCode) {
             case "camera_unavailable":
                 showAlert("The camera is unavailable", "");
@@ -245,7 +195,9 @@ export async function TakePicture(picture, pictureSource, pictureQuality, maximu
                 showAlert("This app does not have access to your photo library or camera", "To enable access, tap Settings and turn on Camera and Photos.");
                 break;
             case "others":
-                showAlert("Something went wrong.", (_a = `${errorMessage}.`) !== null && _a !== void 0 ? _a : "Something went wrong while trying to access your Camera or photo library.");
+                showAlert("Something went wrong.", errorMessage
+                    ? `${errorMessage}.`
+                    : "Something went wrong while trying to access your Camera or photo library.");
                 break;
             default:
                 showAlert("Something went wrong.", "Something went wrong while trying to access your Camera or photo library.");

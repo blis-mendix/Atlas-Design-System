@@ -6,8 +6,7 @@
 // - the code between BEGIN EXTRA CODE and END EXTRA CODE
 // Other code you write will be lost the next time you deploy the project.
 import { Big } from "big.js";
-import { Platform, NativeModules } from 'react-native';
-import PushNotification from 'react-native-push-notification';
+import notifee from 'react-native-notify-kit';
 
 // BEGIN EXTRA CODE
 // END EXTRA CODE
@@ -18,12 +17,8 @@ import PushNotification from 'react-native-push-notification';
  */
 export async function ClearAllDeliveredNotifications() {
 	// BEGIN USER CODE
-    // Documentation https://github.com/zo0r/react-native-push-notification
-    const isIOS = Platform.OS === "ios";
-    if (NativeModules && isIOS && !NativeModules.RNCPushNotificationIOS) {
-        return Promise.reject(new Error("Notifications module is not available in your app"));
-    }
-    PushNotification.removeAllDeliveredNotifications();
+    // Documentation Documentation https://github.com/invertase/notifee
+    notifee.cancelAllNotifications();
     return Promise.resolve();
 	// END USER CODE
 }

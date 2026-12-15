@@ -22,3 +22,6 @@ theme-cache/
 .DS_Store
 /.svn/
 /mprcontents/mprjournal*
+/maia/attachments/
+modules/javasource/*/proxies/*
+modules/javasource/system/*

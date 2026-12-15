@@ -6,9 +6,10 @@
 // - the code between BEGIN EXTRA CODE and END EXTRA CODE
 // Other code you write will be lost the next time you deploy the project.
 import { Big } from "big.js";
-import { NativeModules, Alert, Platform, Linking } from 'react-native';
+import { NativeFileSystem } from 'mendix-native';
+import { Platform, Alert, Linking } from 'react-native';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
-import { getLocales } from 'react-native-localize';
+import RNPermissions from 'react-native-permissions';
 
 // BEGIN EXTRA CODE
 // END EXTRA CODE
@@ -32,51 +33,26 @@ export async function TakePictureAdvanced(picture, pictureSource, pictureQuality
     if (pictureQuality === "custom" && !maximumHeight && !maximumWidth) {
         return Promise.reject(new Error("Picture quality is set to 'Custom', but no maximum width or height was provided"));
     }
-    // V3 dropped the feature of providing an action sheet so users can decide on which action to take, camera or library.
-    const nativeVersionMajor = NativeModules.ImagePickerManager.showImagePicker ? 2 : 4;
-    const RNPermissions = nativeVersionMajor === 4 ? (await import('react-native-permissions')).default : null;
     const resultObject = await createMxObject("NativeMobileResources.ImageMetaData");
     try {
         const response = await takePicture();
-        let pictureTaken;
-        if (nativeVersionMajor === 2) {
-            const responseV2 = response;
-            if (!responseV2 || !responseV2.uri) {
-                return Promise.resolve(resultObject);
-            }
-            const responseV2Uri = responseV2.uri;
-            pictureTaken = await storeFile(picture, responseV2Uri);
-            resultObject.set("PictureTaken", pictureTaken);
-            resultObject.set("URI", responseV2Uri);
-            resultObject.set("IsVertical", responseV2.isVertical);
-            resultObject.set("Width", responseV2.width);
-            resultObject.set("Height", responseV2.height);
-            resultObject.set("FileName", 
-            // eslint-disable-next-line no-useless-escape
-            responseV2.fileName ? responseV2.fileName : /[^\/]*$/.exec(responseV2Uri)[0]);
-            resultObject.set("FileSize", responseV2.fileSize);
-            resultObject.set("FileType", responseV2.type);
+        if (!response || !response.assets || !response.assets[0] || !response.assets[0].uri) {
+            return Promise.resolve(resultObject);
         }
-        else {
-            const responseV1 = response;
-            if (!responseV1 || !responseV1.assets || !responseV1.assets[0] || !responseV1.assets[0].uri) {
-                return Promise.resolve(resultObject);
-            }
-            const responseV1Assets = responseV1.assets[0];
-            const responseV1Uri = responseV1.assets[0].uri;
-            pictureTaken = await storeFile(picture, responseV1Uri);
-            resultObject.set("PictureTaken", pictureTaken);
-            resultObject.set("URI", responseV1Uri);
-            // Note:  V4 asset doesn't include isVertical
-            resultObject.set("Width", responseV1Assets.width);
-            resultObject.set("Height", responseV1Assets.height);
-            resultObject.set("FileName", responseV1Assets.fileName
-                ? responseV1Assets.fileName
-                : // eslint-disable-next-line no-useless-escape
-                    /[^\/]*$/.exec(responseV1Uri)[0]);
-            resultObject.set("FileSize", responseV1Assets.fileSize);
-            resultObject.set("FileType", responseV1Assets.type);
-        }
+        const responseAssets = response.assets[0];
+        const responseUri = response.assets[0].uri;
+        const pictureTaken = await storeFile(picture, responseUri);
+        resultObject.set("PictureTaken", pictureTaken);
+        resultObject.set("URI", responseUri);
+        // Note: V4 asset doesn't include isVertical
+        resultObject.set("Width", responseAssets.width);
+        resultObject.set("Height", responseAssets.height);
+        resultObject.set("FileName", responseAssets.fileName
+            ? responseAssets.fileName
+            : // eslint-disable-next-line no-useless-escape
+                /[^\/]*$/.exec(responseUri)[0]);
+        resultObject.set("FileSize", responseAssets.fileSize);
+        resultObject.set("FileType", responseAssets.type);
         return Promise.resolve(resultObject);
     }
     catch (error) {
@@ -89,24 +65,12 @@ export async function TakePictureAdvanced(picture, pictureSource, pictureQuality
     }
     function takePicture() {
         return new Promise((resolve, reject) => {
-            const options = nativeVersionMajor === 2 ? getOptionsV2() : getOptions();
+            const options = getOptions();
             getPictureMethod()
                 .then(method => method(options, (response) => {
                 if (response.didCancel) {
                     return resolve(undefined);
                 }
-                if (nativeVersionMajor === 2) {
-                    const responseV2 = response;
-                    if (responseV2.error) {
-                        const unhandledError = handleImagePickerV2Error(responseV2.error);
-                        if (!unhandledError) {
-                            return resolve(undefined);
-                        }
-                        return reject(new Error(responseV2.error));
-                    }
-                    return resolve(responseV2);
-                }
-                response = response;
                 if (response.errorCode) {
                     handleImagePickerV4Error(response.errorCode, response.errorMessage);
                     return resolve(undefined);
@@ -116,16 +80,31 @@ export async function TakePictureAdvanced(picture, pictureSource, pictureQuality
                 .catch(error => reject(error));
         });
     }
+    async function safeRemove(filePath) {
+        try {
+            await NativeFileSystem.remove(filePath);
+        }
+        catch (error) {
+            console.warn(`Failed to remove file at ${filePath}. Error: ${error}`);
+            // ignore error
+        }
+    }
     function storeFile(imageObject, uri) {
         return new Promise((resolve, reject) => {
-            fetch(uri)
-                .then(response => response.blob())
-                .then(blob => {
+            NativeFileSystem.read(uri.replace("file://", ""))
+                .then((nativeBlob) => {
+                const blob = new Blob();
+                Object.assign(blob, { data: nativeBlob });
                 // eslint-disable-next-line no-useless-escape
                 const filename = /[^\/]*$/.exec(uri)[0];
                 const filePathWithoutFileScheme = uri.replace("file://", "");
+                // Set nativePayload so the patched FormData.prototype.append in NativeFileBackend
+                // replaces the blob value with { uri, name, type } for online uploads. The patch
+                // reads the third append() argument (fileName) and writes it onto nativePayload.name,
+                // which FormData.getParts() uses as the Content-Disposition filename.
+                blob.nativePayload = { uri: `file://${uri}`, name: filename, type: "*/*" };
                 mx.data.saveDocument(imageObject.getGuid(), filename, {}, blob, async () => {
-                    await NativeModules.NativeFsModule.remove(filePathWithoutFileScheme);
+                    await safeRemove(filePathWithoutFileScheme);
                     imageObject.set("Name", filename);
                     mx.data.commit({
                         mxobj: imageObject,
@@ -133,7 +112,7 @@ export async function TakePictureAdvanced(picture, pictureSource, pictureQuality
                         error: (error) => reject(error)
                     });
                 }, async (error) => {
-                    await NativeModules.NativeFsModule.remove(filePathWithoutFileScheme);
+                    await safeRemove(filePathWithoutFileScheme);
                     reject(error);
                 });
             })
@@ -142,7 +121,7 @@ export async function TakePictureAdvanced(picture, pictureSource, pictureQuality
     }
     async function getPictureMethod() {
         async function handleCameraRequest() {
-            if (Platform.OS === "android" && nativeVersionMajor === 4) {
+            if (Platform.OS === "android") {
                 await checkAndMaybeRequestAndroidPermission();
             }
             return launchCamera;
@@ -181,36 +160,6 @@ export async function TakePictureAdvanced(picture, pictureSource, pictureQuality
                 break;
         }
     }
-    function getOptionsV2() {
-        const { maxWidth, maxHeight } = getPictureQuality();
-        const [language] = getLocales().map(local => local.languageCode);
-        const isDutch = language === "nl";
-        return {
-            mediaType: "photo",
-            maxWidth,
-            maxHeight,
-            noData: true,
-            title: isDutch ? "Foto toevoegen" : "Select a photo",
-            cancelButtonTitle: isDutch ? "Annuleren" : "Cancel",
-            takePhotoButtonTitle: isDutch ? "Foto maken" : "Take photo",
-            chooseFromLibraryButtonTitle: isDutch ? "Kies uit bibliotheek" : "Choose from library",
-            permissionDenied: {
-                title: isDutch
-                    ? "Deze app heeft geen toegang tot uw camera of foto bibliotheek"
-                    : "This app does not have access to your camera or photo library",
-                text: isDutch
-                    ? "Ga naar Instellingen > Privacy om toegang tot uw camera en bestanden te verlenen."
-                    : "To enable access, tap Settings > Privacy and turn on Camera and Photos/Storage.",
-                reTryTitle: isDutch ? "Instellingen" : "Settings",
-                okTitle: isDutch ? "Annuleren" : "Cancel"
-            },
-            storageOptions: {
-                skipBackup: true,
-                cameraRoll: false,
-                privateDirectory: true
-            }
-        };
-    }
     function getOptions() {
         const { maxWidth, maxHeight } = getPictureQuality();
         return {
@@ -245,26 +194,6 @@ export async function TakePictureAdvanced(picture, pictureSource, pictureQuality
                 };
         }
     }
-    function handleImagePickerV2Error(error) {
-        const ERRORS = {
-            AndroidPermissionDenied: "Permissions weren't granted",
-            iOSPhotoLibraryPermissionDenied: "Photo library permissions not granted",
-            iOSCameraPermissionDenied: "Camera permissions not granted"
-        };
-        switch (error) {
-            case ERRORS.iOSPhotoLibraryPermissionDenied:
-                showAlert("This app does not have access to your photo library", "To enable access, tap Settings and turn on Photos.");
-                return;
-            case ERRORS.iOSCameraPermissionDenied:
-                showAlert("This app does not have access to your camera", "To enable access, tap Settings and turn on Camera.");
-                return;
-            case ERRORS.AndroidPermissionDenied:
-                // Ignore this error because the image picker plugin already shows an alert in this case.
-                return;
-            default:
-                return error;
-        }
-    }
     function showAlert(title, message) {
         Alert.alert(title, message, [
             { text: "Cancel", style: "cancel" },
@@ -283,7 +212,6 @@ export async function TakePictureAdvanced(picture, pictureSource, pictureQuality
         });
     }
     function handleImagePickerV4Error(errorCode, errorMessage) {
-        var _a;
         switch (errorCode) {
             case "camera_unavailable":
                 showAlert("The camera is unavailable.", "");
@@ -292,7 +220,9 @@ export async function TakePictureAdvanced(picture, pictureSource, pictureQuality
                 showAlert("This app does not have access to your photo library or camera", "To enable access, tap Settings and turn on Camera and Photos.");
                 break;
             case "others":
-                showAlert("Something went wrong.", (_a = `${errorMessage}.`) !== null && _a !== void 0 ? _a : "Something went wrong while trying to access your Camera or photo library.");
+                showAlert("Something went wrong.", errorMessage
+                    ? `${errorMessage}.`
+                    : "Something went wrong while trying to access your Camera or photo library.");
                 break;
             default:
                 showAlert("Something went wrong.", "Something went wrong while trying to access your Camera or photo library.");

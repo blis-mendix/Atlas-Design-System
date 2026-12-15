@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0",
+  "widgets": [
+    {
+      "sha-256": "f6f20e010e4db9e9075c5ccf88622381099bbe858fed471cceb02c5894853dc9",
+      "name": "Carousel",
+      "version": "2.3.0",
+      "appStoreVersionGuid": "7c28769c-0113-4453-ac3f-2b64d0e4bd46"
+    },
+    {
+      "sha-256": "46e9cccc76c797e5b08d17e86be904b189a51fdfe7cb24e5e25b920773bfa98b",
+      "name": "Charts",
+      "version": "6.0.0",
+      "appStoreVersionGuid": "31359265-1be6-419f-8b6c-d9d4bb2c7f26"
+    },
+    {
+      "sha-256": "9c466d7ee8bee30d84e536a709173dcbe60d23a22a29bf822631f616c1bbfa12",
+      "name": "HTMLElement",
+      "version": "1.2.5",
+      "appStoreVersionGuid": "bb636a12-e112-4c8e-befe-a3e7bc26866e"
+    },
+    {
+      "sha-256": "f348981cfa1834e4f9ae1a397e5ef1c3634e0c2212da57853f7c1a4d4b7f4d20",
+      "name": "Image",
+      "version": "1.5.0",
+      "appStoreVersionGuid": "37cce618-06d0-4126-a768-0c398f307172"
+    },
+    {
+      "sha-256": "a0b5a63285b648369e65ed038eed7d4da31a2e67bbca3a7222368d3818171afe",
+      "name": "PopupMenu",
+      "version": "4.0.2",
+      "appStoreVersionGuid": "254a230d-d17a-40f2-91f1-17e445ba8126"
+    },
+    {
+      "sha-256": "37b6ddf4141770cb55aa73b01dcdf0390bc41589989ead1caf6465db6b3bbab4",
+      "name": "ListViewControls",
+      "version": "1.3.15",
+      "appStoreVersionGuid": "faa1e262-6887-46ec-b7a5-53fb2dac0d8f"
+    },
+    {
+      "sha-256": "d52d73b09d78880466dc97b6d24f5da0df256e2591222eaaaa677740c8055eb2",
+      "name": "IFrameComponent",
+      "version": "1.0.0",
+      "appStoreVersionGuid": "f03bb84e-8afb-4774-b7b3-f93ec72e9751"
+    },
+    {
+      "sha-256": "5652146ab76006cf22a6454f4b1242ef0aed71dc32584e5fe41a4cb56d873414",
+      "name": "RangeSlider",
+      "version": "3.0.1",
+      "appStoreVersionGuid": "5085ac10-7d5a-48b8-bacc-a764c61d42b5"
+    },
+    {
+      "sha-256": "96344ab4481b9f4253ce6fbe2a3eb9ba5f4c34067f1bcf74d63708876a64f90b",
+      "name": "RichText",
+      "version": "4.11.1",
+      "appStoreVersionGuid": "ffdc3b8b-bf12-4673-9a28-60d84d8cb75b"
+    },
+    {
+      "sha-256": "11cd42f5844023d0c87edb176b32f133c5e7db7220879b52e678e23c277b74b6",
+      "name": "Slider",
+      "version": "3.0.2",
+      "appStoreVersionGuid": "3995b810-e2d7-41a8-8eda-a80b0579fac6"
+    }
+  ]
+}
