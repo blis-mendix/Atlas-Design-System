@@ -1,0 +1,371 @@
+{
+  "format": "ham-conversion-problems",
+  "version": 3,
+  "project": "Atlas_UI_Reference_App.mpr",
+  "open": [
+    {
+      "id": "p-70ac04695c8e",
+      "kind": "dropped-value",
+      "code": "CI7625",
+      "severity": "info",
+      "recorded": {
+        "at": "2026-12-15T14:59:27Z",
+        "save": "upgrade",
+        "from": "11.0.0.73100",
+        "to": "11.12.0",
+        "record": ".mendix-cache/cli/upgrade/20261215T145927Z-11.0.0.73100-11.12.0"
+      },
+      "unit": {
+        "id": "0485e199-651f-404b-bab7-dd4bb9be037c",
+        "type": "ImportMappings$ImportMapping",
+        "name": "Atlas_UI_Data.AtlasLocationDate_Import_Mapping",
+        "module": "Atlas_UI_Data",
+        "container": "0fe76366-12a5-4bd8-88d2-b541d3ac06c7",
+        "containment": "documents"
+      },
+      "key": "ImportMappings$ImportMapping.MessageDefinition",
+      "value": "\u0022\u0022",
+      "reason": "Deleted from the metamodel; the retired-values table has no row for it, so no conversion takes it.",
+      "original": "backup/mprcontents/04/85/0485e199-651f-404b-bab7-dd4bb9be037c.mxunit"
+    },
+    {
+      "id": "p-43561a85a64c",
+      "kind": "dropped-value",
+      "code": "CI7625",
+      "severity": "info",
+      "recorded": {
+        "at": "2026-12-15T14:59:27Z",
+        "save": "upgrade",
+        "from": "11.0.0.73100",
+        "to": "11.12.0",
+        "record": ".mendix-cache/cli/upgrade/20261215T145927Z-11.0.0.73100-11.12.0"
+      },
+      "unit": {
+        "id": "1f803b3b-8b92-490e-ae8a-a307caab9a5f",
+        "type": "ImportMappings$ImportMapping",
+        "name": "Atlas_UI_Data.AtlasStatistic_Import_Mapping",
+        "module": "Atlas_UI_Data",
+        "container": "0fe76366-12a5-4bd8-88d2-b541d3ac06c7",
+        "containment": "documents"
+      },
+      "key": "ImportMappings$ImportMapping.MessageDefinition",
+      "value": "\u0022\u0022",
+      "reason": "Deleted from the metamodel; the retired-values table has no row for it, so no conversion takes it.",
+      "original": "backup/mprcontents/1f/80/1f803b3b-8b92-490e-ae8a-a307caab9a5f.mxunit"
+    },
+    {
+      "id": "p-7f85028e3652",
+      "kind": "dropped-value",
+      "code": "CI7625",
+      "severity": "info",
+      "recorded": {
+        "at": "2026-12-15T14:59:27Z",
+        "save": "upgrade",
+        "from": "11.0.0.73100",
+        "to": "11.12.0",
+        "record": ".mendix-cache/cli/upgrade/20261215T145927Z-11.0.0.73100-11.12.0"
+      },
+      "unit": {
+        "id": "28a72d2f-73a6-4b93-9a1d-6ac00d1f34ce",
+        "type": "",
+        "name": "",
+        "module": ""
+      },
+      "key": "Projects$ModuleImpl.AppStorePackageId",
+      "value": "0",
+      "conversion": "AppStorePackageIdToString",
+      "reason": "Deleted from the metamodel in 11.0.0. AppStorePackageIdToString takes it where it applies and left this one. Both move the integer to AppStorePackageIdString under the same conditions; the integer of a module that is not from the Marketplace is dropped in both, and 10.24.26 reads AppStorePackageId only for FromAppStore modules (IFromAppstore, MarketplaceModuleScanner), so that case loses nothing used.",
+      "original": "backup/mprcontents/28/a7/28a72d2f-73a6-4b93-9a1d-6ac00d1f34ce.mxunit"
+    },
+    {
+      "id": "p-9ecfdc600d95",
+      "kind": "dropped-value",
+      "code": "CI7625",
+      "severity": "info",
+      "recorded": {
+        "at": "2026-12-15T14:59:27Z",
+        "save": "upgrade",
+        "from": "11.0.0.73100",
+        "to": "11.12.0",
+        "record": ".mendix-cache/cli/upgrade/20261215T145927Z-11.0.0.73100-11.12.0"
+      },
+      "unit": {
+        "id": "290dde01-89fa-478c-9a1e-8655e608b752",
+        "type": "ImportMappings$ImportMapping",
+        "name": "Atlas_UI_Data.AtlasContinent_Import_mapping",
+        "module": "Atlas_UI_Data",
+        "container": "0fe76366-12a5-4bd8-88d2-b541d3ac06c7",
+        "containment": "documents"
+      },
+      "key": "ImportMappings$ImportMapping.MessageDefinition",
+      "value": "\u0022\u0022",
+      "reason": "Deleted from the metamodel; the retired-values table has no row for it, so no conversion takes it.",
+      "original": "backup/mprcontents/29/0d/290dde01-89fa-478c-9a1e-8655e608b752.mxunit"
+    },
+    {
+      "id": "p-034b86167ef2",
+      "kind": "dropped-value",
+      "code": "CI7625",
+      "severity": "info",
+      "recorded": {
+        "at": "2026-12-15T14:59:27Z",
+        "save": "upgrade",
+        "from": "11.0.0.73100",
+        "to": "11.12.0",
+        "record": ".mendix-cache/cli/upgrade/20261215T145927Z-11.0.0.73100-11.12.0"
+      },
+      "unit": {
+        "id": "4bdc0196-43fe-4055-8ba7-d3d809ab06ac",
+        "type": "ImportMappings$ImportMapping",
+        "name": "FeedbackModule.IMM_PostResponse",
+        "module": "FeedbackModule",
+        "container": "561da54a-8339-47c2-8be0-c6be9cbb7cde",
+        "containment": "documents"
+      },
+      "key": "ImportMappings$ImportMapping.MessageDefinition",
+      "value": "\u0022\u0022",
+      "reason": "Deleted from the metamodel; the retired-values table has no row for it, so no conversion takes it.",
+      "original": "backup/mprcontents/4b/dc/4bdc0196-43fe-4055-8ba7-d3d809ab06ac.mxunit"
+    },
+    {
+      "id": "p-eac267050b3b",
+      "kind": "dropped-value",
+      "code": "CI7625",
+      "severity": "info",
+      "recorded": {
+        "at": "2026-12-15T14:59:27Z",
+        "save": "upgrade",
+        "from": "11.0.0.73100",
+        "to": "11.12.0",
+        "record": ".mendix-cache/cli/upgrade/20261215T145927Z-11.0.0.73100-11.12.0"
+      },
+      "unit": {
+        "id": "5c6bdcd8-21d6-4cdc-82e3-92099d852f2b",
+        "type": "ImportMappings$ImportMapping",
+        "name": "Atlas_UI_Data.AtlasGenericObject_Import_Mapping",
+        "module": "Atlas_UI_Data",
+        "container": "0fe76366-12a5-4bd8-88d2-b541d3ac06c7",
+        "containment": "documents"
+      },
+      "key": "ImportMappings$ImportMapping.MessageDefinition",
+      "value": "\u0022\u0022",
+      "reason": "Deleted from the metamodel; the retired-values table has no row for it, so no conversion takes it.",
+      "original": "backup/mprcontents/5c/6b/5c6bdcd8-21d6-4cdc-82e3-92099d852f2b.mxunit"
+    },
+    {
+      "id": "p-d16472df25eb",
+      "kind": "dropped-value",
+      "code": "CI7625",
+      "severity": "info",
+      "recorded": {
+        "at": "2026-12-15T14:59:27Z",
+        "save": "upgrade",
+        "from": "11.0.0.73100",
+        "to": "11.12.0",
+        "record": ".mendix-cache/cli/upgrade/20261215T145927Z-11.0.0.73100-11.12.0"
+      },
+      "unit": {
+        "id": "658ec346-8cc9-4e0d-8850-15398309311e",
+        "type": "ImportMappings$ImportMapping",
+        "name": "Atlas_DesignSystem.DS_TaskInbox_Import_Mapping",
+        "module": "Atlas_DesignSystem",
+        "container": "5d4164b6-a097-4979-997b-f9bee124a6d4",
+        "containment": "documents"
+      },
+      "key": "ImportMappings$ImportMapping.MessageDefinition",
+      "value": "\u0022\u0022",
+      "reason": "Deleted from the metamodel; the retired-values table has no row for it, so no conversion takes it.",
+      "original": "backup/mprcontents/65/8e/658ec346-8cc9-4e0d-8850-15398309311e.mxunit"
+    },
+    {
+      "id": "p-0106eafc6357",
+      "kind": "dropped-value",
+      "code": "CI7625",
+      "severity": "info",
+      "recorded": {
+        "at": "2026-12-15T14:59:27Z",
+        "save": "upgrade",
+        "from": "11.0.0.73100",
+        "to": "11.12.0",
+        "record": ".mendix-cache/cli/upgrade/20261215T145927Z-11.0.0.73100-11.12.0"
+      },
+      "unit": {
+        "id": "6a909222-a8bc-445b-87f4-9520ca5bd6a0",
+        "type": "",
+        "name": "",
+        "module": ""
+      },
+      "element": "4fe7396f-ac8b-5911-9933-c9b43032adb0",
+      "key": "Settings$IntegrationProjectSettingsPart.ObsoleteEnableUrlEncoding",
+      "value": "false",
+      "reason": "Deleted from the metamodel in 11.0.0. Until 10.x the runtime encoded the REST path query when the flag was true; from 11.0 the runtime never encodes, so the note \u0022Encoding full url is no longer supported\u0022 means the behavior is gone and the stored value has no reader left.",
+      "original": "backup/mprcontents/6a/90/6a909222-a8bc-445b-87f4-9520ca5bd6a0.mxunit"
+    },
+    {
+      "id": "p-9948d1d79eb2",
+      "kind": "dropped-value",
+      "code": "CI7625",
+      "severity": "info",
+      "recorded": {
+        "at": "2026-12-15T14:59:27Z",
+        "save": "upgrade",
+        "from": "11.0.0.73100",
+        "to": "11.12.0",
+        "record": ".mendix-cache/cli/upgrade/20261215T145927Z-11.0.0.73100-11.12.0"
+      },
+      "unit": {
+        "id": "6e3fe785-0e7d-42ec-a592-8bc1ea4ea87d",
+        "type": "Projects$Module",
+        "name": "System",
+        "module": "System",
+        "container": "ffea924b-8301-427d-8277-1b484af61784",
+        "containment": "modules"
+      },
+      "key": "Projects$ModuleImpl.AppStorePackageId",
+      "value": "0",
+      "conversion": "AppStorePackageIdToString",
+      "reason": "Deleted from the metamodel in 11.0.0. AppStorePackageIdToString takes it where it applies and left this one. Both move the integer to AppStorePackageIdString under the same conditions; the integer of a module that is not from the Marketplace is dropped in both, and 10.24.26 reads AppStorePackageId only for FromAppStore modules (IFromAppstore, MarketplaceModuleScanner), so that case loses nothing used.",
+      "original": "backup/mprcontents/6e/3f/6e3fe785-0e7d-42ec-a592-8bc1ea4ea87d.mxunit"
+    },
+    {
+      "id": "p-024bab487d5b",
+      "kind": "dropped-value",
+      "code": "CI7625",
+      "severity": "info",
+      "recorded": {
+        "at": "2026-12-15T14:59:27Z",
+        "save": "upgrade",
+        "from": "11.0.0.73100",
+        "to": "11.12.0",
+        "record": ".mendix-cache/cli/upgrade/20261215T145927Z-11.0.0.73100-11.12.0"
+      },
+      "unit": {
+        "id": "be292813-7b77-45bf-809f-8bf927589bd6",
+        "type": "ImportMappings$ImportMapping",
+        "name": "Atlas_UI_Data.AtlasPeople_Import_Mapping",
+        "module": "Atlas_UI_Data",
+        "container": "0fe76366-12a5-4bd8-88d2-b541d3ac06c7",
+        "containment": "documents"
+      },
+      "key": "ImportMappings$ImportMapping.MessageDefinition",
+      "value": "\u0022\u0022",
+      "reason": "Deleted from the metamodel; the retired-values table has no row for it, so no conversion takes it.",
+      "original": "backup/mprcontents/be/29/be292813-7b77-45bf-809f-8bf927589bd6.mxunit"
+    },
+    {
+      "id": "p-4d527a593aa7",
+      "kind": "dropped-value",
+      "code": "CI7625",
+      "severity": "info",
+      "recorded": {
+        "at": "2026-12-15T14:59:27Z",
+        "save": "upgrade",
+        "from": "11.0.0.73100",
+        "to": "11.12.0",
+        "record": ".mendix-cache/cli/upgrade/20261215T145927Z-11.0.0.73100-11.12.0"
+      },
+      "unit": {
+        "id": "f4b5400a-668a-42d1-ba2a-ea876df720c5",
+        "type": "ExportMappings$ExportMapping",
+        "name": "FeedbackModule.EXM_PostFeedback",
+        "module": "FeedbackModule",
+        "container": "561da54a-8339-47c2-8be0-c6be9cbb7cde",
+        "containment": "documents"
+      },
+      "key": "ExportMappings$ExportMapping.MessageDefinition",
+      "value": "\u0022\u0022",
+      "reason": "Deleted from the metamodel; the retired-values table has no row for it, so no conversion takes it.",
+      "original": "backup/mprcontents/f4/b5/f4b5400a-668a-42d1-ba2a-ea876df720c5.mxunit"
+    },
+    {
+      "id": "p-53259795fa04",
+      "kind": "tolerance",
+      "code": "CW7630",
+      "severity": "warning",
+      "recorded": {
+        "at": "2026-12-15T14:59:27Z",
+        "save": "upgrade",
+        "from": "11.0.0.73100",
+        "to": "11.12.0",
+        "record": ".mendix-cache/cli/upgrade/20261215T145927Z-11.0.0.73100-11.12.0"
+      },
+      "tolerance": "info",
+      "key": "widgets/com.mendix.widget.web.Accordion.mpk",
+      "value": "b69c7f3f-4352-422e-8038-564f5c8539d8",
+      "conversion": "WidgetVersionMetadataConversion2",
+      "reason": "The Marketplace export Studio Pro embeds lists no widget version for this appstore.id and the package\u0027s version, so, as in Studio Pro, the entry is removed and no metadata is recorded."
+    },
+    {
+      "id": "p-43fc656b6df9",
+      "kind": "tolerance",
+      "code": "CW7630",
+      "severity": "warning",
+      "recorded": {
+        "at": "2026-12-15T14:59:27Z",
+        "save": "upgrade",
+        "from": "11.0.0.73100",
+        "to": "11.12.0",
+        "record": ".mendix-cache/cli/upgrade/20261215T145927Z-11.0.0.73100-11.12.0"
+      },
+      "tolerance": "info",
+      "key": "widgets/com.mendix.widget.web.Combobox.mpk",
+      "value": "62c56277-dcb7-4bc2-acda-826224e8ffbb",
+      "conversion": "WidgetVersionMetadataConversion2",
+      "reason": "The Marketplace export Studio Pro embeds lists no widget version for this appstore.id and the package\u0027s version, so, as in Studio Pro, the entry is removed and no metadata is recorded."
+    },
+    {
+      "id": "p-6700ffe7d90e",
+      "kind": "tolerance",
+      "code": "CW7630",
+      "severity": "warning",
+      "recorded": {
+        "at": "2026-12-15T14:59:27Z",
+        "save": "upgrade",
+        "from": "11.0.0.73100",
+        "to": "11.12.0",
+        "record": ".mendix-cache/cli/upgrade/20261215T145927Z-11.0.0.73100-11.12.0"
+      },
+      "tolerance": "info",
+      "key": "widgets/com.mendix.widget.web.DocumentViewer.mpk",
+      "value": "2832b059-65a8-41c8-971c-aaff8dcc6586",
+      "conversion": "WidgetVersionMetadataConversion2",
+      "reason": "The Marketplace export Studio Pro embeds lists no widget version for this appstore.id and the package\u0027s version, so, as in Studio Pro, the entry is removed and no metadata is recorded."
+    },
+    {
+      "id": "p-5c686230116b",
+      "kind": "tolerance",
+      "code": "CW7630",
+      "severity": "warning",
+      "recorded": {
+        "at": "2026-12-15T14:59:27Z",
+        "save": "upgrade",
+        "from": "11.0.0.73100",
+        "to": "11.12.0",
+        "record": ".mendix-cache/cli/upgrade/20261215T145927Z-11.0.0.73100-11.12.0"
+      },
+      "tolerance": "info",
+      "key": "widgets/com.mendix.widget.web.Markdown.mpk",
+      "value": "5834d481-4f79-4f46-84e4-3b138300408b",
+      "conversion": "WidgetVersionMetadataConversion2",
+      "reason": "The Marketplace export Studio Pro embeds lists no widget version for this appstore.id and the package\u0027s version, so, as in Studio Pro, the entry is removed and no metadata is recorded."
+    },
+    {
+      "id": "p-fc1acf569d68",
+      "kind": "tolerance",
+      "code": "CW7630",
+      "severity": "warning",
+      "recorded": {
+        "at": "2026-12-15T14:59:27Z",
+        "save": "upgrade",
+        "from": "11.0.0.73100",
+        "to": "11.12.0",
+        "record": ".mendix-cache/cli/upgrade/20261215T145927Z-11.0.0.73100-11.12.0"
+      },
+      "tolerance": "info",
+      "key": "widgets/com.mendix.widget.web.Tooltip.mpk",
+      "conversion": "WidgetVersionMetadataConversion2",
+      "reason": "The Marketplace export Studio Pro embeds lists no widget version for this appstore.id and the package\u0027s version, so, as in Studio Pro, the entry is removed and no metadata is recorded."
+    }
+  ],
+  "resolved": []
+}
